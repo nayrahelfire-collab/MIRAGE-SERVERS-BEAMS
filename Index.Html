@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servers to beam by mirage</title>
+    <!-- FontAwesome Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9d4edd;
+            --primary-glow: rgba(157, 78, 221, 0.6);
+            --secondary: #e0aaff;
+            --bg-dark: #07030d;
+            --glass: rgba(15, 8, 28, 0.45);
+            --border-glass: rgba(157, 78, 221, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f3effa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            cursor: none; /* Custom star cursor active */
+        }
+
+        /* Ambient background glow */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(123, 44, 191, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.12) 0%, transparent 50%);
+        }
+
+        /* Abstract Broken Glass / Shards Background */
+        .bg-shards {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shard {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(157, 78, 221, 0.07) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            animation: floatShards 20s infinite linear;
+        }
+
+        /* High-fidelity sharp glass cuts */
+        .shard-1 { width: 300px; height: 150px; top: -5%; left: 15%; clip-path: polygon(0 0, 100% 30%, 60% 100%); transform: rotate(15deg); }
+        .shard-2 { width: 250px; height: 250px; bottom: 5%; right: -5%; clip-path: polygon(30% 0, 100% 70%, 0% 100%); transform: rotate(-25deg); }
+        .shard-3 { width: 180px; height: 180px; top: 50%; left: -5%; clip-path: polygon(10% 10%, 90% 20%, 40% 90%); transform: rotate(45deg); }
+        .shard-4 { width: 120px; height: 140px; top: 25%; right: 20%; clip-path: polygon(50% 0%, 100% 100%, 0% 80%); opacity: 0.5; }
+
+        @keyframes floatShards {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-15px) rotate(5deg) scale(1.02); }
+            100% { transform: translateY(0) rotate(0deg) scale(1); }
+        }
+
+        /* Central Glass Card container */
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid var(--border-glass);
+            border-radius: 28px;
+            padding: 50px 40px;
+            width: 92%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 
+                        0 0 40px rgba(157, 78, 221, 0.15),
+                        inset 0 0 15px rgba(255, 255, 255, 0.02);
+            animation: containerAppearing 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes containerAppearing {
+            from { opacity: 0; transform: translateY(40px) scale(0.93); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        /* Mirage Typography */
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(157, 78, 221, 0.3);
+        }
+
+        .subtitle {
+            color: #8a819b;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 45px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            opacity: 0.9;
+        }
+
+        /* Buttons Structure */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 19px 26px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #f3effa;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        /* Specific Button Accents */
+        .btn-disboard {
+            border-left: 3px solid #ff4757;
+            box-shadow: inset -10px 0 20px rgba(255, 71, 87, 0.02);
+        }
+
+        .btn-discord {
+            border-left: 3px solid #5865f2;
+            box-shadow: inset -10px 0 20px rgba(88, 101, 242, 0.02);
+        }
+
+        /* Lightning Reflex Hover Effect */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn:hover::before {
+            left: 150%;
+        }
+
+        /* Ultra Fluid Hover States */
+        .btn:hover {
+            transform: translateY(-4px);
+            background: rgba(157, 78, 221, 0.08);
+            border-color: rgba(157, 78, 221, 0.4);
+            box-shadow: 0 12px 28px rgba(157, 78, 221, 0.15),
+                        inset 0 0 8px rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-disboard:hover {
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+
+        .btn-discord:hover {
+            text-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn:hover i:first-child {
+            transform: scale(1.2);
+        }
+
+        .btn:hover i:last-child {
+            transform: translateX(4px);
+        }
+
+        .btn-text {
+            text-align: left;
+            flex: 1;
+            margin-left: 18px;
+        }
+
+        /* Sparkle details on the interface */
+        .static-sparkle {
+            position: absolute;
+            color: var(--secondary);
+            opacity: 0.25;
+            animation: pulseSparkle 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .sp-1 { top: 20px; right: 25px; font-size: 1.1rem; animation-delay: 0s; }
+        .sp-2 { bottom: 25px; left: 25px; font-size: 0.9rem; animation-delay: 2s; }
+
+        @keyframes pulseSparkle {
+            0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.2; }
+            50% { transform: scale(1.2) rotate(90deg); opacity: 0.5; }
+        }
+
+        /* --- MAGIC STAR & TRAIL CURSOR SYSTEM --- */
+        #star-cursor {
+            width: 24px;
+            height: 24px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 0 8px var(--primary-glow));
+            /* Transition set to 0s for absolute tracking crisp responsiveness */
+            transition: transform 0.05s ease-out;
+        }
+
+        .purple-glitter {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 11px;
+            transform: translate(-50%, -50%);
+            animation: glitterFade 0.9s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes glitterFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.3) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(0.1) rotate(240deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Layer & Crystals -->
+    <div class="ambient-glow"></div>
+    <div class="bg-shards">
+        <div class="shard shard-1"></div>
+        <div class="shard shard-2"></div>
+        <div class="shard shard-3"></div>
+        <div class="shard shard-4"></div>
+    </div>
+
+    <!-- Star Head Cursor -->
+    <div id="star-cursor"><i class="fa-solid fa-star"></i></div>
+
+    <!-- UI Glass Container -->
+    <div class="container">
+        <i class="fa-solid fa-wand-magic-sparkles static-sparkle sp-1"></i>
+        <i class="fa-solid fa-sparkles static-sparkle sp-2"></i>
+        
+        <h1>Servers to beam</h1>
+        <div class="subtitle">by mirage</div>
+
+        <div class="links-container">
+            
+            <!-- Link 1: SERVERS 2BEAM -->
+            <a href="https://disboard.org/es/search?keyword=Roblox" target="_blank" class="btn btn-disboard">
+                <i class="fa-solid fa-cubes" style="color: #ff4757;"></i>
+                <div class="btn-text">SERVERS 2BEAM</div>
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+
+            <!-- Link 2: JOIN SERVER DISCORD -->
+            <a href="https://discord.gg/43VY66ttSD" target="_blank" class="btn btn-discord">
+                <i class="fa-brands fa-discord" style="color: #5865f2;"></i>
+                <div class="btn-text">JOIN SERVER DISCORD</div>
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        const starCursor = document.getElementById('star-cursor');
+        
+        // High frequency mousemove tracking for flawless fluidity
+        document.addEventListener('mousemove', (e) => {
+            // Instantly moves the core star pointer
+            starCursor.style.left = `${e.clientX}px`;
+            starCursor.style.top = `${e.clientY}px`;
+            
+            // Generate purple magic particles
+            spawnGlitter(e.clientX, e.clientY);
+        });
+
+        function spawnGlitter(x, y) {
+            // 35% spawn rate ensures a rich trail without performance lag
+            if (Math.random() > 0.65) { 
+                const particle = document.createElement('div');
+                particle.classList.add('purple-glitter');
+                
+                // Varied stellar icons for a richer look
+                const shapes = ['fa-sparkle', 'fa-star', 'fa-asterisk'];
+                const selectedShape = shapes[Math.floor(Math.random() * shapes.length)];
+                particle.innerHTML = `<i class="fa-solid ${selectedShape}"></i>`;
+                
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                
+                // Exquisite Purple & Purple-Neon color palette
+                const palette = ['#b5179e', '#7209b7', '#480ca8', '#e0aaff', '#c8b6ff', '#9d4edd'];
+                particle.style.color = palette[Math.floor(Math.random() * palette.length)];
+                
+                // Smooth directional explosion vectors for physics simulation
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 40 + 15;
+                const dx = Math.cos(angle) * velocity;
+                const dy = Math.sin(angle) * velocity + 15; // Added slight gravitational pull downwards
+                
+                particle.style.setProperty('--dx', `${dx}px`);
+                particle.style.setProperty('--dy', `${dy}px`);
+
+                document.body.appendChild(particle);
+
+                // Instantly wipe from DOM after CSS animation plays out
+                setTimeout(() => {
+                    particle.remove();
+                }, 900);
+            }
+        }
+    </script>
+</body>
+</html>
